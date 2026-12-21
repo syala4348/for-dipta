@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dipta ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff8f7;
+  color: #514443;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 22px;
+}
+
+.page.active { display: flex; }
+
+.love {
+  font-size: 38px;
+  color: #d58b98;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: normal;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #897978;
+}
+
+button {
+  background: #e8c5c5;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 26px;
+  color: #604747;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.memory img {
+  width: 100%;
+  max-width: 290px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.number {
+  font-size: 12px;
+  color: #b28b8b;
+  margin-bottom: 18px;
+}
+
+.letter {
+  background: white;
+  max-width: 340px;
+  padding: 28px 24px;
+  text-align: left;
+  line-height: 1.9;
+  box-shadow: 0 3px 20px #00000008;
+}
+
+.letter h2 {
+  text-align: center;
+  font-weight: normal;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section class="page active" id="opening">
+  <div class="love">♡</div>
+  <h1>A little something for you</h1>
+  <p>Hi, Dipta.<br>
+  I made this little page just for you.</p>
+  <button onclick="start()">click here ♡</button>
+</section>
+
+<section class="page" id="memory1">
+  <div class="memory">
+    <div class="number">01 — our memories</div>
+    <img src="foto1.jpg">
+    <p>One of my favorite moments.</p>
+  </div>
+  <button onclick="showPage('memory2')">next ♡</button>
+</section>
+
+<section class="page" id="memory2">
+  <div class="memory">
+    <div class="number">02 — little moments</div>
+    <img src="foto2.jpg">
+    <p>Something I'll always remember.</p>
+  </div>
+  <button onclick="showPage('memory3')">next ♡</button>
+</section>
+
+<section class="page" id="memory3">
+  <div class="memory">
+    <div class="number">03 — one more memory</div>
+    <img src="foto3.jpg">
+    <p>Glad that this moment happened.</p>
+  </div>
+  <button onclick="showPage('envelope')">one last thing...</button>
+</section>
+
+<section class="page" id="envelope">
+  <div class="love">♡</div>
+  <h1>A letter for Dipta</h1>
+  <p>There's something I want you to read.</p>
+  <button onclick="showPage('letter')">open my letter</button>
+</section>
+
+<section class="page" id="letter">
+  <div class="letter">
+    <h2>Dear Dipta,</h2>
+    <p>
+      Hi, Dipta!<br><br>
+      There's actually a lot I want to say,
+      but sometimes it's hard to put everything into words.<br><br>
+      Thank you for being part of my little story.
+      I hope you know how special you are.<br><br>
+      With love, ♡
+    </p>
+  </div>
+</section>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function start() {
+  document.getElementById('music').play().catch(() => {});
+  showPage('memory1');
+}
+</script>
+
+</body>
+</html>
